@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Sassa Jordan</title>
+  <link rel="canonical" href="https://www.sassajordan.com/contact/">
+  <meta property="og:site_name" content="Sassa Jordan">
+  <meta property="og:title" content="Contact — Sassa Jordan">
+  <meta property="og:url" content="https://www.sassajordan.com/contact/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!-- Header: same on every page. "light" because this page starts with a light section. -->
+  <header class="site-header light">
+    <div class="header-inner">
+      <a class="site-title" href="../">Sassa Jordan</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../about/">About</a>
+        <a href="./" aria-current="page">Contact</a>
+      </nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <nav class="menu" id="menu" aria-label="Menu">
+    <a href="../about/">About</a>
+    <a href="./" aria-current="page">Contact</a>
+  </nav>
+
+  <main id="content">
+
+    <section class="section light padded">
+      <div class="grid" style="--rows-m: 21; --rows-d: 17">
+        <div class="block text" style="--m: 2/2/4/10; --d: 2/9/4/19">
+          <h3 class="align-center">Contact Me</h3>
+        </div>
+        <div class="block text" style="--m: 5/3/8/9; --d: 6/10/8/18">
+          <p class="align-center">Please reach out for collaboration or any questions.</p>
+          <p class="align-center"><a href="mailto:a.jordan3@newcastle.ac.uk">a.jordan3@newcastle.ac.uk</a></p>
+        </div>
+        <div class="block" style="--m: 8/2/21/10; --d: 8/8/18/20">
+
+          <!-- Contact form. Messages are sent by Web3Forms (free), see README.md.
+               data-access-key is the key from web3forms.com. Messages go to the
+               email address the key was created for.
+               Without a key, pressing Send opens the visitor's email app instead. -->
+          <form class="contact-form" data-access-key="755f0bf4-5d75-461a-99ac-77035c6f07bd" data-email="a.jordan3@newcastle.ac.uk" novalidate>
+            <fieldset class="field">
+              <legend class="label">Name</legend>
+              <div class="name-parts">
+                <div>
+                  <label class="sublabel" for="first-name"><span>First Name</span> <span class="required">(required)</span></label>
+                  <input id="first-name" name="first_name" type="text" autocomplete="given-name" required>
+                </div>
+                <div>
+                  <label class="sublabel" for="last-name"><span>Last Name</span> <span class="required">(required)</span></label>
+                  <input id="last-name" name="last_name" type="text" autocomplete="family-name" required>
+                </div>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="label" for="email"><span>Email</span> <span class="required">(required)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label class="label" for="message"><span>Message</span> <span class="required">(required)</span></label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <input class="bot-field" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="button" type="submit">Send</button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

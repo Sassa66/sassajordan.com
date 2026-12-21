@@ -1,0 +1,578 @@
+/* ==========================================================================
+   sassajordan.com: styles
+
+   A hand-written copy of the original Squarespace design. The numbers are
+   Squarespace's own (taken from the live site), so pages look the same at
+   every screen width.
+
+   1. Fonts
+   2. Colours and type sizes   <- change these to restyle the whole site
+   3. Base
+   4. Text
+   5. Header and mobile menu
+   6. Sections
+   7. Layout grid              <- how blocks are placed on a page
+   8. Blocks: photos, buttons, video
+   9. Gallery
+   10. Contact form
+   ========================================================================== */
+
+
+/* 1. Fonts -----------------------------------------------------------------
+   Roboto (SIL Open Font License, see assets/fonts/OFL.txt). One variable
+   file covers every weight from 100 to 900. */
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/roboto-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+
+/* 2. Colours and type sizes ------------------------------------------------ */
+
+:root {
+  --navy: #081f34;    /* dark sections, headings on light sections */
+  --beige: #e1dfd9;   /* light sections, mobile menu */
+  --black: #000;
+  --white: #fff;
+  --error: #bd0000;
+}
+
+/* Every text style has a size number. It means "this many rem on a wide
+   screen" (1rem = 16px). Squarespace shrinks text a little on narrower
+   screens and, on phones held upright, sizes it from the screen height. The
+   two rules below do exactly that; each element just sets its --size. */
+body, h2, h3, .text-large, .site-title, .site-nav a, .button, .sublabel, .required {
+  font-size: min(calc((var(--size) - 1) * 1.2vw + 1rem),
+                 max(calc((var(--size) - 1) * 16.8px + 1rem), calc(var(--size) * 1rem)));
+}
+@media screen and (max-width: 767px) and (orientation: portrait) {
+  body, h2, h3, .text-large, .site-title, .site-nav a, .button, .sublabel, .required {
+    font-size: calc((var(--size) - 1) * 0.012 * min(100vh, 900px) + 1rem);
+  }
+}
+
+body        { --size: 1.1; }   /* normal text */
+.text-large { --size: 1.4; }   /* large paragraph text */
+h2          { --size: 2.5; }
+h3          { --size: 2.1; }
+.site-title { --size: 1.7; }
+.site-nav a { --size: 0.9; }
+.button     { --size: 0.8; }
+.sublabel, .required { --size: 0.9; }  /* small form labels such as "(required)" */
+
+
+/* 3. Base ------------------------------------------------------------------ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--black);
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  /* Set once here, in pixels of normal text, and inherited as-is
+     (Squarespace does the same, so large text keeps this spacing). */
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+/* "Skip to content" link for keyboard users: hidden until it has focus */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 0.8em 1.4em;
+  border-radius: 300px;
+  background: var(--black);
+  color: var(--white);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* 4. Text ------------------------------------------------------------------ */
+
+h2, h3 {
+  margin: 2rem 0;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: calc(1.1em * (1 + (1 - var(--size)) / 25));
+  color: var(--heading-color);
+}
+
+p { margin: 1rem 0; }
+
+.text-large { line-height: 1.3em; }
+
+.text { container-type: inline-size; }
+.text > :first-child { margin-top: 0; }
+.text > :last-child { margin-bottom: 0; }
+
+.text a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.align-center { text-align: center; }
+
+/* Text sized to fill its block's width exactly ("PhD candidate @ Newcastle
+   University" on the home page). site.js measures the words, so the text can
+   be changed freely; 16.43 is the width of the current words, in em, for
+   browsers without JavaScript. */
+.fit-line { line-height: 1.3; }
+.fit-text {
+  display: inline-block;
+  margin: 0;
+  font-size: calc(100cqi / var(--fit-width, 16.43));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Bullet lists, drawn the Squarespace way. */
+.text ul { margin: 1rem 0; padding-left: 40px; }
+.text li { list-style: none; }
+.text li > * { margin-top: 0.5em; margin-bottom: 0.5em; }
+.text li > :first-child::before {
+  content: "\2022";
+  display: inline-block;
+  min-width: 40px;
+  margin-left: -40px;
+  padding-right: 10px;
+  text-align: right;
+}
+
+
+/* 5. Header and mobile menu ------------------------------------------------- */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  padding: 2vw 4vw;
+  background: var(--section-color);
+  color: var(--text-color);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.site-title {
+  line-height: 1.1em;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  margin-left: auto;
+}
+
+.site-nav a {
+  padding: 0.1em 0;
+  line-height: 1.3em;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.site-nav a + a { margin-left: 2vw; }
+
+/* the page you are on is underlined */
+.site-nav a[aria-current="page"] {
+  background: linear-gradient(currentColor, currentColor) repeat-x 0 calc(100% - 0.1em) / 1px 1px;
+}
+
+.menu-button { display: none; }
+
+/* Phones and tablets get the menu button instead of the links. */
+@media screen and (max-width: 799px), only screen and (pointer: coarse) and (max-width: 1024px) {
+  .site-header { padding: 6vw; }
+  .site-nav { display: none; }
+
+  .menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 47px;
+    height: 37px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+/* two thin lines that turn into an X */
+.menu-icon {
+  position: relative;
+  display: block;
+  width: 35px;
+  height: 35px;
+}
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 100%;
+  height: 1px;
+  margin: auto;
+  background: currentColor;
+  transition: transform 250ms cubic-bezier(0.2, 0.6, 0.3, 1), width 250ms cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+.menu-icon::before { transform: translateY(-5.5px); }
+.menu-icon::after  { transform: translateY(5.5px); }
+.menu-open .menu-icon::before { width: 28px; transform: translateX(3.5px) rotate(-135deg); }
+.menu-open .menu-icon::after  { width: 28px; transform: translateX(3.5px) rotate(135deg); }
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: calc(12vw + 37px);   /* height of the phone header */
+  background: var(--beige);
+  color: var(--black);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: visibility 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu a {
+  display: inline-block;
+  margin: 3vw 5vw;
+  font-size: 8.5vmin;
+  line-height: 1;
+  letter-spacing: -0.0123em;
+  text-decoration: none;
+}
+@media screen and (min-width: 576px) { .menu a { font-size: 6.6vmin; } }
+@media screen and (min-width: 768px) { .menu a { font-size: 6vmin; } }
+
+.menu-open { overflow: hidden; }
+.menu-open .menu { opacity: 1; visibility: visible; }
+.menu-open .site-header { background: transparent; color: var(--black); }
+
+
+/* 6. Sections ---------------------------------------------------------------
+   Each section is light or dark. The header uses the same colours as the
+   first section of its page. */
+
+.light {
+  --section-color: var(--beige);
+  --text-color: var(--black);
+  --heading-color: var(--navy);
+  --caption-color: var(--navy);
+}
+.dark {
+  --section-color: var(--navy);
+  --text-color: var(--white);
+  --heading-color: var(--white);
+  --caption-color: var(--white);
+}
+
+.section {
+  position: relative;
+  background: var(--section-color);
+  color: var(--text-color);
+}
+
+/* "small" sections get some room above and below their content */
+.section.padded {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 33vh;
+  padding: 3.3vmax 0;
+}
+
+
+/* 7. Layout grid --------------------------------------------------------------
+   Squarespace's "Fluid Engine" grid, rebuilt in plain CSS.
+
+   On a computer a section is 24 columns wide; on a phone (below 768px) it is
+   8 columns. There is one extra column on each side for the page margin, so
+   on a computer the content columns are numbered 2 to 26 (as grid lines), and
+   on a phone 2 to 10.
+
+   Every block says where it sits, once for phones (--m) and once for
+   computers (--d), as  top row / left column / bottom row / right column:
+
+     <div class="block" style="--m: 3/2/10/10; --d: 2/14/12/26">
+
+   Each section says how many rows it has: --rows-m (phone) and --rows-d
+   (computer). Rows are a fixed height but grow when text needs more room. */
+
+.grid {
+  --gap: 11px;
+  --gutter: calc(6vw - var(--gap));
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns:
+    minmax(var(--gutter), 1fr)
+    repeat(8, minmax(0, calc((1400px - var(--gap) * 7) / 8)))
+    minmax(var(--gutter), 1fr);
+  grid-template-rows: repeat(var(--rows-m), minmax(24px, auto));
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    --gutter: calc(4vw - var(--gap));
+    --row-height: calc(min(1400px, 92vw) * 0.0215);
+    grid-template-columns:
+      minmax(var(--gutter), 1fr)
+      repeat(24, minmax(0, calc((1400px - var(--gap) * 23) / 24)))
+      minmax(var(--gutter), 1fr);
+    grid-template-rows: repeat(var(--rows-d), minmax(var(--row-height), auto));
+  }
+}
+
+.block {
+  position: relative;
+  display: block;
+  min-width: 0;
+  grid-area: var(--m);
+}
+@media (min-width: 768px) {
+  .block { grid-area: var(--d); }
+  /* vertically centre the block's content (computer only) */
+  .block.middle-on-desktop { align-content: center; }
+}
+
+
+/* 8. Blocks: photos, buttons, video ----------------------------------------- */
+
+/* A photo fills its whole block and is cropped to fit. */
+.photo { overflow: hidden; }
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* ...or is shown whole, with no cropping (the map) */
+.photo.whole img { object-fit: contain; }
+/* ...or is darkened (the portrait on the home page) */
+.photo.darkened::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.51);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Black pill button. In a layout block it fills the block exactly. */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.2em 2em;
+  border: 0;
+  border-radius: 300px;
+  background: var(--black);
+  color: var(--white);
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.2em;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.1s linear;
+}
+.button:hover { opacity: 0.8; }
+.block > .button { position: absolute; inset: 0; }
+
+.video video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.video .caption { margin: 16px 0; }
+
+
+/* 9. Gallery ---------------------------------------------------------------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75vw;
+  max-width: calc(1400px + 8vw);   /* at most 1400px of pictures, centred */
+  margin: 0 auto;
+  padding: 4vw;
+}
+@media (max-width: 767px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.gallery figure { margin: 0; }
+
+.gallery .frame {
+  position: relative;
+  height: 0;
+  padding-bottom: calc(75% + 1px);   /* 4:3 pictures */
+}
+.gallery img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery figcaption {
+  padding: 15px 0;
+  color: var(--caption-color);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+
+/* 10. Contact form ------------------------------------------------------------ */
+
+.contact-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-form .field { margin-bottom: 20px; }
+
+.contact-form .label {
+  display: block;
+  padding: 0 0 4px;
+  line-height: 1.3em;
+}
+
+.contact-form .name-parts {
+  display: flex;
+  gap: 10px;
+}
+.contact-form .name-parts > div { flex: 1; min-width: 0; }
+
+.contact-form .sublabel {
+  display: block;
+  margin-top: 4px;
+  padding-bottom: 2px;
+  line-height: 1.3em;
+  letter-spacing: -0.02em;
+}
+
+.contact-form .label > span:first-child,
+.contact-form .sublabel > span:first-child { margin-right: 0.3em; }
+
+.contact-form .required {
+  opacity: 0.7;
+  line-height: 1.3em;
+  letter-spacing: -0.02em;
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 15px;
+  border: 1px solid var(--black);
+  border-radius: calc(0.858em + 8px);
+  background: rgba(255, 255, 255, 0);
+  color: var(--black);
+  font: inherit;
+  line-height: 1.3em;
+  letter-spacing: inherit;
+  transition: background-color 0.1s linear;
+}
+.contact-form textarea {
+  min-height: 100px;
+  height: 100px;
+  resize: vertical;
+}
+.contact-form input:hover,
+.contact-form textarea:hover { background: rgba(255, 255, 255, 0.4); }
+.contact-form input:focus,
+.contact-form textarea:focus { outline: 2px solid var(--black); outline-offset: 2px; }
+
+.contact-form .button {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+}
+.contact-form .button[disabled] { opacity: 0.8; cursor: default; }
+
+/* hidden trap field for spam bots */
+.contact-form .bot-field { display: none; }
+
+.contact-form .error-text {
+  display: block;
+  margin: 2px 0 6px;
+  color: var(--error);
+  font-size: 14px;
+}
+.contact-form .invalid input,
+.contact-form .invalid textarea { border-color: var(--error); }
+
+.form-message { margin: 20px 0 0; }
+.form-message.problem { color: var(--error); }
